@@ -1,0 +1,229 @@
+<title>Tuition centre sample landing page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Modern sample one-page landing site for a tuition centre: hero banner, subjects and batches with fees, timings, address, and a WhatsApp enquiry button. Marked as a sample for a portfolio.">
+<style>
+/* Layout: same soft column as the salon sample. Hero panel, subject cards, batch list, one enquiry band. */
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --fg: #1f2a3a;
+  --muted: #5f6b7a;
+  --accent: #5b7fb8;
+  --accent-deep: #3f64a0;
+  --accent-soft: #e4ecf7;
+  --sand: #f5ecd9;
+  --line: #e3e5e9;
+  --btn-fg: #ffffff;
+  color-scheme: light;
+  --display: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121820;
+    --surface: #1a2330;
+    --fg: #e9eef6;
+    --muted: #9aa8ba;
+    --accent: #8fb0e0;
+    --accent-deep: #a8c4ec;
+    --accent-soft: #1f2d42;
+    --sand: #3a3224;
+    --line: #2a3442;
+    --btn-fg: #121820;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121820;
+  --surface: #1a2330;
+  --fg: #e9eef6;
+  --muted: #9aa8ba;
+  --accent: #8fb0e0;
+  --accent-deep: #a8c4ec;
+  --accent-soft: #1f2d42;
+  --sand: #3a3224;
+  --line: #2a3442;
+  --btn-fg: #121820;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 680px; margin: 0 auto; padding-block: 16px 40px; }
+
+.hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  background:
+    radial-gradient(circle at 85% 15%, var(--sand) 0, transparent 42%),
+    linear-gradient(165deg, var(--accent-soft), var(--surface));
+  border: 1px solid var(--line);
+}
+.photo-note {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.tagline { margin: 0 0 22px; color: var(--muted); max-width: 40ch; }
+.btn {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--accent-deep);
+  color: var(--btn-fg);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 24px;
+  border-radius: 999px;
+}
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+section { margin-top: 40px; }
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin: 0 0 6px;
+}
+h2 {
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+}
+.subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.subjects li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.subjects strong { display: block; font-family: var(--display); font-size: 17px; }
+.muted { color: var(--muted); font-size: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 8px 22px;
+}
+ul.batches { list-style: none; margin: 0; padding: 0; }
+ul.batches li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+ul.batches li:last-child { border-bottom: 0; }
+.batch-name { font-weight: 600; }
+.price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent-deep);
+}
+.info { display: grid; gap: 18px; margin: 0; padding: 18px 0; }
+.info dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.info dd { margin: 4px 0 0; }
+.note { color: var(--muted); font-size: 14px; margin: 12px 4px 0; }
+
+.band {
+  margin-top: 40px;
+  background: var(--accent-soft);
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.band p { margin: 0 0 16px; font-family: var(--display); font-size: 20px; }
+.band .btn { align-self: center; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+
+@media (max-width: 420px) {
+  .subjects { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="photo-note">Sample. Replace with a real photo</span>
+    <h1>Sunrise Learning Academy</h1>
+    <p class="tagline">Classes for Classes 6 to 10, small batches, weekly tests. Near Dwaraka Nagar, Visakhapatnam.</p>
+    <a class="btn" href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20know%20about%20admissions" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  </header>
+
+  <section aria-labelledby="subjects">
+    <p class="label">What we teach</p>
+    <h2 id="subjects">Subjects</h2>
+    <ul class="subjects">
+      <li><strong>Mathematics</strong><span class="muted">Classes 6 to 10</span></li>
+      <li><strong>Science</strong><span class="muted">Physics, chemistry, biology</span></li>
+      <li><strong>English</strong><span class="muted">Grammar and writing</span></li>
+      <li><strong>Social studies</strong><span class="muted">History, geography, civics</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="batches">
+    <p class="label">Batches and fees</p>
+    <h2 id="batches">Batches</h2>
+    <div class="card">
+      <ul class="batches">
+        <li><div><div class="batch-name">Morning batch</div><div class="muted">Classes 6 to 8, 7:00 to 8:30 AM</div></div><span class="price">₹800 / month</span></li>
+        <li><div><div class="batch-name">Evening batch</div><div class="muted">Classes 9 and 10, 6:00 to 7:30 PM</div></div><span class="price">₹1,000 / month</span></li>
+        <li><div><div class="batch-name">Weekend test series</div><div class="muted">Saturdays, for all classes</div></div><span class="price">₹300 / month</span></li>
+      </ul>
+    </div>
+    <p class="note">Fees are examples for this sample page.</p>
+  </section>
+
+  <section aria-labelledby="visit">
+    <p class="label">Find us</p>
+    <h2 id="visit">Visit</h2>
+    <div class="card">
+      <dl class="info">
+        <div><dt>Office hours</dt><dd>Mon to Sat, 9:00 AM to 8:00 PM</dd></div>
+        <div><dt>Address</dt><dd>First floor, above the pharmacy, Dwaraka Nagar, Visakhapatnam</dd></div>
+        <div><dt>Phone</dt><dd>+91 99999 99999</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="band">
+    <p>Want a free demo class?</p>
+    <a class="btn" href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20demo%20class" target="_blank" rel="noopener">Book a demo on WhatsApp</a>
+  </div>
+
+  <footer>Sunrise Learning Academy. Sample page, not a real institute.</footer>
+</div>
